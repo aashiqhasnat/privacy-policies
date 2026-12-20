@@ -115,7 +115,7 @@
     <div class="meta">
       <strong>Application:</strong> Beacon Browser &bull; 
       <strong>Package ID:</strong> com.aashiqhasnat.beacon_browser &bull; 
-      <strong>Last Updated:</strong> November 2026
+      <strong>Last Updated:</strong> December 2026
     </div>
 
     <p>
@@ -130,7 +130,7 @@
       <li>We <strong>do not</strong> collect, store, transmit, monetize, or sell your browsing history, visited URLs, search queries, bookmarks, cookies, or downloaded media files.</li>
       <li>We <strong>do not</strong> display third-party ads or use behavioral advertising trackers.</li>
       <li>No user account, registration, or cloud sign-in is required to use the browser.</li>
-      <li>Release builds include <strong>Google Firebase Analytics</strong> solely for basic, anonymous app-health and aggregate usage diagnostics (such as app launches, crash/stability signals, Android OS version, and Firebase installation/app instance identifiers). No browsing activity, URLs, Private Tab sessions, or downloaded filenames are ever sent to Firebase.</li>
+      <li>Release builds include <strong>Google Firebase Analytics</strong> solely for basic, anonymous app-health and aggregate usage diagnostics (such as app launches, crash/stability signals, Android OS version, and Firebase installation/app instance identifiers). No browsing activity, URLs, Private Tab sessions, downloaded filenames, Private Vault contents, vault file names, or locked-tab titles are ever sent to Firebase.</li>
     </ul>
 
     <table>
@@ -152,8 +152,8 @@
         <tr>
           <td>Browsing History &amp; Bookmarks</td>
           <td>No</td>
-          <td>Local Device Sandbox (Encrypted DB)</td>
-          <td>Retained locally for user navigation</td>
+          <td>Local Device Sandbox</td>
+          <td>Stored only in the local on-device database; never transmitted</td>
         </tr>
         <tr>
           <td>Cookies &amp; Web Storage</td>
@@ -166,6 +166,12 @@
           <td>No</td>
           <td>Local Device Storage</td>
           <td>Saved directly to user device (Scoped MediaStore)</td>
+        </tr>
+        <tr>
+          <td>Private Vault &amp; Locked Features (Optional)</td>
+          <td>No</td>
+          <td>Local Device Sandbox (PIN hash in Android Keystore)</td>
+          <td>In-app access barrier (not file encryption); never transmitted</td>
         </tr>
         <tr>
           <td>App-Health &amp; Usage Diagnostics</td>
@@ -181,9 +187,10 @@
       All data generated during your usage of Beacon Browser stays exclusively on your local device:
     </p>
     <ul>
-      <li><strong>Browsing History &amp; Bookmarks:</strong> Stored securely within the application's local sandbox in an encrypted local database.</li>
+      <li><strong>Browsing History &amp; Bookmarks:</strong> Stored only in the application's local on-device database inside the app sandbox; never transmitted anywhere.</li>
       <li><strong>Cookies &amp; Web Storage:</strong> Managed by the local Android system WebView and kept strictly within your private device sandbox.</li>
       <li><strong>Downloaded Media:</strong> Saved locally to your device's storage (via Android's standard Scoped MediaStore). You retain full control over all downloaded files.</li>
+      <li><strong>Private Vault &amp; Locked Features (optional):</strong> You may optionally protect selected content behind one vault PIN (or device biometrics) &mdash; files moved into the Private Vault, download history, the File Manager, locked tabs/groups, and history recorded from locked tabs. Locked items are hidden from normal lists, search, recents, and storage totals on your device and are shown only after unlocking in the app. The PIN itself is never transmitted: only a salted hash of it is stored in Android secure storage (Keystore-backed) on your device, protected by a wrong-PIN lockout. Vault surfaces are also excluded from recents snapshots and screenshots while visible. Please note the vault lock is an in-app access barrier rather than file encryption: locked files, tabs, and history remain stored locally in the app sandbox on your device, so anyone with full device/system access to that sandbox could still read them. Turning a lock off (which requires the vault credential) merges the items back into the normal library, downloads, tabs, and history.</li>
     </ul>
 
     <h2>3. Data Deletion &amp; User Control</h2>
@@ -192,6 +199,8 @@
     </p>
     <ul>
       <li>You can wipe all browsing history, cache, and cookies directly inside the app via <strong>Settings &rarr; Clear Browsing Data</strong>.</li>
+      <li>Locked history recorded from locked tabs is held in a separate locked partition: clear it from <strong>History &rarr; locked-history view &rarr; Clear</strong>, without affecting normal history (and vice versa).</li>
+      <li>You can reset your vault PIN or turn any locked feature off in <strong>Settings &rarr; Privacy &amp; Security &rarr; Private Vault &amp; Locks</strong>; turning a feature off merges its locked items back to normal.</li>
       <li>Using <strong>Incognito / Private Tabs</strong> automatically discards all session cookies, cache, and history upon closing the private session.</li>
       <li>You can erase all data by clearing app storage in <strong>Android System Settings</strong> or by uninstalling the app.</li>
     </ul>
@@ -199,7 +208,7 @@
     <h2>4. Network Communications &amp; Firebase</h2>
     <ul>
       <li><strong>Direct Browsing:</strong> When navigating the web using Beacon Browser, network requests are made directly between your device and the websites you visit. We do not operate proxy servers, intermediate gateways, or monitor/log your traffic.</li>
-      <li><strong>Firebase SDK (Google LLC):</strong> Release builds use Google Firebase Analytics to collect anonymous, aggregated app performance and usage metrics (app interactions, diagnostics, and device/app identifiers) in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Browsing history, URLs, search queries, cookies, downloaded media, and Private Tab contents are never collected or transmitted.</li>
+      <li><strong>Firebase SDK (Google LLC):</strong> Release builds use Google Firebase Analytics to collect anonymous, aggregated app performance and usage metrics (app interactions, diagnostics, and device/app identifiers) in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Browsing history, URLs, search queries, cookies, downloaded media, Private Tab contents, Private Vault files, locked tabs, and locked history are never collected or transmitted.</li>
     </ul>
 
     <h2>5. Permissions Requested &amp; Purpose</h2>
@@ -212,6 +221,7 @@
       <li><code>FOREGROUND_SERVICE</code> (<code>dataSync</code> and <code>mediaPlayback</code>) &amp; <code>RUN_USER_INITIATED_JOBS</code> (Android 14+): Ensures uninterrupted user-initiated file transfers and background audio/video playback with notification controls.</li>
       <li><code>ACCESS_FINE_LOCATION</code> &amp; <code>ACCESS_COARSE_LOCATION</code> (Optional): Disabled by default. Requested only on-demand when a website prompts for geolocation (e.g. mapping), strictly requiring explicit per-site user consent. Never accessed in the background.</li>
       <li><code>CAMERA</code> &amp; <code>RECORD_AUDIO</code> (Optional): Disabled by default. Requested only on-demand when a website prompts for camera or microphone input (e.g. video conferencing or QR scanning) with explicit user consent.</li>
+      <li><code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code> (Optional): Used only if you enable biometric unlock for the Private Vault, to verify your fingerprint/face on-device instead of typing the vault PIN. Biometric data is handled entirely by Android's system biometric framework, never leaves your device, and is never accessible to the app.</li>
     </ul>
 
     <h2>6. Ad &amp; Tracker Blocking</h2>
