@@ -10,6 +10,7 @@ Official privacy policies for games and applications developed by [Ashik Hasnat]
 | **Endless Arcade (Racer)** | `com.aashiqhasnat.endlessarcade` | [View Privacy Policy](./racer/index.html) |
 | **Ghostline** | `com.aashiqhasnat.ghostline` | [View Privacy Policy](./ghostline/index.html) |
 | **Sunlit Floors** | `com.aashiqhasnat.sunlitfloors` | [View Privacy Policy](./sunlit-floors/index.html) |
+| **Wildsplice: Chain Duel** | `com.aashiqhasnat.wildsplice` | [View Privacy Policy](./wildsplice-chain-duel/index.html) |
 
 ---
 
@@ -20,3 +21,4 @@ Once published, the web version is accessible at:
 - **Endless Arcade Policy:** `https://aashiqhasnat.github.io/privacy-policies/racer/`
 - **Ghostline Policy:** `https://aashiqhasnat.github.io/privacy-policies/ghostline/`
 - **Sunlit Floors Policy:** `https://aashiqhasnat.github.io/privacy-policies/sunlit-floors/`
+- **Wildsplice: Chain Duel Policy:** `https://aashiqhasnat.github.io/privacy-policies/wildsplice-chain-duel/`
