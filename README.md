@@ -9,8 +9,8 @@ Official privacy policies for games and applications developed by [Ashik Hasnat]
 | **Beacon Browser** | `com.aashiqhasnat.beacon_browser` | [View Privacy Policy](./beacon/index.html) |
 | **Endless Arcade (Racer)** | `com.aashiqhasnat.endlessarcade` | [View Privacy Policy](./racer/index.html) |
 | **Ghostline** | `com.aashiqhasnat.ghostline` | [View Privacy Policy](./ghostline/index.html) |
-| **Sunlit Floors** | `com.aashiqhasnat.sunlitfloors` | [View Privacy Policy](./sunlit-floors/index.html) |
-| **Wildsplice: Chain Duel** | `com.aashiqhasnat.wildsplice` | [View Privacy Policy](./wildsplice-chain-duel/index.html) |
+| **Sunlit Floors** | `com.elevora.sunlitfloors` | [View Privacy Policy](./sunlit-floors/index.html) |
+| **Wildsplice: Chain Duel** | `com.elevora.wildsplice` | [View Privacy Policy](./wildsplice-chain-duel/index.html) |
 
 ---
 
